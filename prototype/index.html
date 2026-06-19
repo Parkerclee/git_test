@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stargazer — capture the night sky</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="app">
+    <header>
+      <div class="brand"><span class="dot"></span> Stargazer</div>
+      <div class="loc">📍 Seattle, WA · Bortle 7 · 🌒 Waxing crescent</div>
+      <div class="credits">Credits <b>$48.00</b></div>
+    </header>
+
+    <section class="hero">
+      <h1>Tonight's best, above you.</h1>
+      <p>Browse the most beautiful objects in your sky right now — then have a real
+         smart telescope under clear skies capture one for you.</p>
+      <div class="sky-meta">
+        <span>🌫 Local skies: <b>cloudy</b> — we'll route to a clear host site</span>
+        <span>🔭 <b>4</b> telescopes online</span>
+        <span>⏱ Avg fulfillment: <b>tonight</b></span>
+      </div>
+    </section>
+
+    <div class="section-title">Tonight's best</div>
+    <div class="grid" id="feed"></div>
+
+    <div class="section-title">Upcoming events &amp; standing orders</div>
+    <div class="events" id="events"></div>
+
+    <footer>
+      Concept prototype · illustrative pricing &amp; data only.<br />
+      Supply built on consumer smart telescopes (Seestar · Vespera · Dwarf · eVscope) in a distributed, owner-hosted network.
+    </footer>
+  </div>
+
+  <!-- Capture modal -->
+  <div class="modal-backdrop" id="backdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
