@@ -1,0 +1,341 @@
+/* Components — meters, ledger, cards, modals, tools */
+
+/* Meter (compliance, trust, quality, throughput) */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--paper-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  font-family: var(--font-data);
+  font-size: var(--step-0);
+}
+
+.meter-label {
+  font-weight: 600;
+  min-width: 3ch;
+  color: var(--ink-muted);
+}
+
+.meter-bar {
+  flex: 1;
+  height: 8px;
+  background-color: var(--green-dim);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  background-color: var(--green);
+  width: 100%;
+  transition: width var(--motion-meter);
+}
+
+.meter-fill.critical {
+  background-color: var(--flag);
+}
+
+.meter-value {
+  min-width: 4ch;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Ledger Strip */
+.ledger-strip {
+  border-top: 1px solid var(--rule);
+  background-color: var(--paper-2);
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: var(--font-data);
+  font-size: var(--step--1);
+}
+
+.ledger-line {
+  display: grid;
+  grid-template-columns: 5ch 12ch 1fr 4ch 6ch;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--green-dim);
+  align-items: center;
+  animation: slideInLeft var(--motion-ledger);
+  line-height: 1.4;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.ledger-time {
+  color: var(--ink-muted);
+}
+
+.ledger-description {
+  color: var(--ink);
+  flex: 1;
+}
+
+.ledger-meter {
+  font-weight: 600;
+  text-align: center;
+}
+
+.ledger-delta {
+  text-align: right;
+  font-weight: 600;
+}
+
+.ledger-delta.positive {
+  color: var(--green);
+}
+
+.ledger-delta.negative {
+  color: var(--flag);
+}
+
+.ledger-line.violation {
+  background-color: var(--flag-dim);
+  border-bottom-color: var(--flag);
+}
+
+.ledger-line.violation::before {
+  content: '⚠';
+  display: inline-block;
+  margin-right: var(--space-2);
+  color: var(--flag);
+}
+
+/* Card */
+.card {
+  background-color: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: var(--space-4);
+}
+
+.card-title {
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+
+.card-subtitle {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  margin-top: var(--space-2);
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(16, 22, 28, 0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn var(--motion-fade);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-8);
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(16, 22, 28, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  background: none;
+  border: none;
+  font-size: var(--step-2);
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+
+.modal-close:hover {
+  color: var(--ink);
+}
+
+/* Toast / Alert */
+.banner {
+  background-color: var(--brass-dim);
+  border: 1px solid var(--brass);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.banner.warning {
+  background-color: var(--flag-dim);
+  border-color: var(--flag);
+  color: var(--flag);
+}
+
+.banner-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--step-1);
+  padding: 0;
+  color: inherit;
+}
+
+/* Token dots */
+.token-dots {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.token-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--green);
+  transition: background-color var(--motion-meter);
+}
+
+.token-dot.exhausted {
+  background-color: var(--green-dim);
+  border: 1px solid var(--green);
+}
+
+.token-dot.warned {
+  background-color: var(--brass);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--brass-dim);
+  color: var(--brass);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.badge-icon {
+  font-size: var(--step-0);
+}
+
+/* Star rating */
+.star-rating {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--step-2);
+}
+
+.star {
+  color: var(--paper);
+}
+
+.star.filled {
+  color: var(--brass);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--rule);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.tab {
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 150ms ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+thead {
+  background-color: var(--green-dim);
+  border: 1px solid var(--rule);
+}
+
+th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+tr:hover {
+  background-color: var(--paper);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ledger-line {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}

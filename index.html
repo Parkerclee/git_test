@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Desk — Training Simulation</title>
+
+  <!-- CSS in order: tokens → base → components → screens -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+
+  <style>
+    /* Prevent layout shift */
+    html { scroll-behavior: auto; }
+    body { overflow-y: scroll; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="app-title">
+        <span id="appBrand" style="font-weight: 600;">Loan Desk</span>
+        <span id="appCase" style="color: var(--ink-muted);"></span>
+      </div>
+      <div class="app-controls">
+        <button id="glossaryBtn" title="Glossary (G)" style="padding: var(--space-2) var(--space-3); font-size: var(--step--1);">📖</button>
+        <button id="settingsBtn" title="Settings" style="padding: var(--space-2) var(--space-3); font-size: var(--step--1);">⚙</button>
+      </div>
+    </header>
+
+    <div id="banners" style="padding: var(--space-6);"></div>
+
+    <main class="app-main">
+      <div id="screen-start" class="screen active"></div>
+      <div id="screen-track" class="screen"></div>
+      <div id="screen-shift" class="screen"></div>
+      <div id="screen-workstation" class="screen"></div>
+      <div id="screen-debrief" class="screen"></div>
+      <div id="screen-report" class="screen"></div>
+      <div id="screen-aftermath" class="screen"></div>
+      <div id="screen-glossary" class="screen"></div>
+      <div id="screen-progress" class="screen"></div>
+      <div id="screen-export" class="screen"></div>
+      <div id="screen-trainer" class="screen"></div>
+    </main>
+  </div>
+
+  <!-- ========== DATA (no dependencies) ========== -->
+  <script src="data/config.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/complianceRules.js"></script>
+  <script src="data/cultureCards.js"></script>
+  <script src="data/badges.js"></script>
+  <script src="data/drills.js"></script>
+  <script src="data/personas.js"></script>
+  <script src="data/cases/module0.js"></script>
+  <script src="data/cases/module1.js"></script>
+  <script src="data/cases/module2.js"></script>
+  <script src="data/cases/module3.js"></script>
+  <script src="data/cases/module4.js"></script>
+  <script src="data/cases/module5.js"></script>
+  <script src="data/cases/module6.js"></script>
+
+  <!-- ========== CORE (ordered dependencies) ========== -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/rng.js"></script>
+  <script src="js/core/events.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/router.js"></script>
+
+  <!-- ========== ENGINE ========== -->
+  <script src="js/engine/finance.js"></script>
+  <script src="js/engine/rules.js"></script>
+  <script src="js/engine/scoring.js"></script>
+  <script src="js/engine/portfolio.js"></script>
+  <script src="js/engine/progression.js"></script>
+  <script src="js/engine/caseRunner.js"></script>
+
+  <!-- ========== UI ========== -->
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/tools.js"></script>
+
+  <!-- Screens -->
+  <script src="js/ui/screens/start.js"></script>
+  <script src="js/ui/screens/track.js"></script>
+  <script src="js/ui/screens/workstation.js"></script>
+  <script src="js/ui/screens/debrief.js"></script>
+  <script src="js/ui/screens/report.js"></script>
+  <script src="js/ui/screens/aftermath.js"></script>
+  <script src="js/ui/screens/glossary.js"></script>
+  <script src="js/ui/screens/progress.js"></script>
+  <script src="js/ui/screens/export.js"></script>
+  <script src="js/ui/screens/trainer.js"></script>
+
+  <!-- ========== BOOT (last) ========== -->
+  <script src="js/app.js"></script>
+</body>
+</html>
