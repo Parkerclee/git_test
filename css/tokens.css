@@ -1,0 +1,76 @@
+/* Design Tokens — Ledger-inspired palette and scale */
+
+:root {
+  /* Palette — ledger paper, currency green, teller brass */
+  --ink:        #10161C;   /* body text, near-black, blue-shifted */
+  --ink-muted:  #55636E;
+  --paper:      #F1F3EF;   /* page — faint green cast, ledger stock */
+  --paper-2:    #FFFFFF;   /* raised cards */
+  --rule:       #C9D0C8;   /* hairlines */
+  --green:      #0B6E4F;   /* primary action, positive ledger lines */
+  --green-dim:  #E4EFE9;
+  --brass:      #A9822B;   /* accent: tokens, badges, highlights */
+  --brass-dim:  #F6EEDA;
+  --flag:       #A32118;   /* violations, negative ledger lines */
+  --flag-dim:   #FAE9E7;
+
+  /* Type — bundled locally, fallbacks are system fonts */
+  --font-display: 'Archivo', system-ui, sans-serif;   /* weights 600, 800 */
+  --font-body:    'Inter', system-ui, sans-serif;     /* 400, 500, 600 */
+  --font-data:    'IBMPlexMono', ui-monospace, monospace;  /* 400, 500 */
+
+  /* Type scale */
+  --step--1: 0.833rem;
+  --step-0:  1rem;
+  --step-1:  1.25rem;
+  --step-2:  1.6rem;
+  --step-3:  2.2rem;
+  --step-4:  3.1rem;
+
+  /* Spacing scale */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+
+  /* Radius */
+  --radius: 3px;             /* near-square. Ledgers aren't rounded. */
+  --radius-pill: 999px;      /* tokens and badges only */
+
+  /* Shadow */
+  --shadow: 0 1px 0 var(--rule), 0 2px 8px rgba(16, 22, 28, 0.06);
+
+  /* Motion */
+  --motion-ledger: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-meter: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-fade: 200ms ease-out;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:       #E8EAE6;
+    --ink-muted: #9AA0A8;
+    --paper:     #1A1E24;
+    --paper-2:   #23292F;
+    --rule:      #3A3F37;
+    --green:     #4FA68F;
+    --green-dim: #1A3630;
+    --brass:     #D4B87A;
+    --brass-dim: #3A3220;
+    --flag:      #E8807A;
+    --flag-dim:  #4A1F1A;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-ledger: 0ms;
+    --motion-meter: 0ms;
+    --motion-fade: 0ms;
+  }
+}
